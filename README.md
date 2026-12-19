@@ -1,52 +1,78 @@
-# Hand Control Gesture — Real-Time Hand-Tracking 3D Particle Experience
+# Hand Gesture Particles — Control a 3D Particle Universe With Your Hand
 
-Turn your webcam into a controller. **Hand Control Gesture** is a browser-based experiment that uses [MediaPipe Hands](https://developers.google.com/mediapipe) to track your hand in real time and [Three.js](https://threejs.org/) to render an interactive 3D particle universe that responds to every movement you make — no gloves, no special hardware, just a camera and a browser.
+**hand-control-guesture** is a real-time, browser-based computer-vision experiment: it tracks your hand with [MediaPipe Hands](https://developers.google.com/mediapipe) and drives an interactive 3D particle field rendered with [Three.js](https://threejs.org/). Everything runs 100% client-side — no backend, no special hardware. Just a webcam, Node.js and a browser.
 
-## Highlights
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Hands-00A4E4?style=flat-square&logo=google&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-0.182-000000?style=flat-square&logo=threedotjs&logoColor=white)
 
-- **Real-time hand tracking** — MediaPipe Hands detects 21 hand landmarks per frame from your webcam feed
-- **3D particle scene** — Three.js renders a particle system that reacts to your hand position and movement
-- **100% client-side** — all tracking and rendering happen in your browser; no server, no data leaves your machine
-- **Zero install** — static HTML/JS project, no build step required
+If you are looking for a minimal, readable example of **hand tracking in JavaScript**, **MediaPipe Hands + Three.js integration**, or **gesture control in the browser**, this repo is a compact starting point.
 
-## Quick Start
+## Features
 
-```bash
-# 1. Clone the repo
-git clone https://github.com/red1-for-hek/hand-control-guesture.git
-cd hand-control-guesture
-
-# 2. Serve it locally (a local server is required for webcam access)
-npx serve .
-# or
-python -m http.server 8000
-
-# 3. Open in your browser
-# http://localhost:3000 (npx serve) or http://localhost:8000 (python)
-```
-
-> **Why a local server?** Browsers only expose the camera (`getUserMedia`) on secure origins — `localhost` or HTTPS. Opening the file directly via `file://` will block camera access.
+- **Real-time hand tracking** — 21 hand landmarks detected on-device with MediaPipe Hands
+- **3D particle field** — GPU-accelerated particles rendered with Three.js / WebGL
+- **Gesture-driven interaction** — move your hand in front of the camera to attract, push and swirl particles
+- **Fully client-side** — video frames never leave your browser; nothing is uploaded to any server
+- **Camera-ready UI** — live video preview, loading state while the camera initializes
 
 ## How It Works
 
-1. **Capture** — the webcam stream is requested through the browser Camera API
-2. **Track** — MediaPipe Hands processes each frame and returns 21 3D hand landmarks
-3. **Map** — landmark coordinates are normalized and mapped into the 3D scene
-4. **Render** — Three.js updates the particle system based on your hand's position and movement
+1. The webcam feed is captured in the browser (`getUserMedia`, via `@mediapipe/camera_utils`).
+2. MediaPipe Hands processes each frame and returns 21 3D hand landmarks.
+3. The landmark coordinates are mapped into the Three.js scene.
+4. The particle system reacts to your hand position in real time.
+
+No frames or tracking data ever leave the machine — all inference happens on-device.
+
+## Quickstart
+
+This is a **Vite project**, so it runs with the standard Node.js workflow:
+
+```bash
+git clone https://github.com/red1-for-hek/hand-control-guesture.git
+cd hand-control-guesture
+
+npm install
+npm run dev
+```
+
+Vite prints a local URL (by default `http://localhost:5173`) — open it in Chrome and **allow camera access** when prompted.
+
+Production build:
+
+```bash
+npm run build     # outputs to dist/
+npm run preview   # serve the production build locally
+```
+
+> Note: `getUserMedia` (camera access) requires a secure context — `localhost` or HTTPS.
+
+## Project Structure
+
+```
+hand-control-guesture/
+├── index.html          # entry — video input, canvas host, loading state
+├── src/                # main.js — MediaPipe + Three.js logic
+├── public/             # static assets served as-is
+├── style.css           # page styling
+└── package.json        # Vite + @mediapipe/hands + three dependencies
+```
 
 ## Requirements
 
-- A modern browser (Chrome, Edge, or Firefox recommended)
+- Node.js (for the Vite dev server and build)
+- A modern browser (Chrome, Edge, or Firefox recommended) with WebGL
 - A webcam
-- An internet connection on first load (MediaPipe model files are fetched from a CDN)
+- An internet connection on first run (MediaPipe model files are fetched from a CDN)
 
 ## Roadmap
 
-- [ ] Gesture presets (pinch, open palm, fist) with distinct scene effects
-- [ ] Two-hand interaction mode
-- [ ] Mobile camera support
-- [ ] Performance tuning for lower-end devices
-- [ ] Record and share sessions
+- [ ] Gesture classification (pinch / fist / open palm as distinct actions)
+- [ ] Two-hand interaction
+- [ ] On-screen controls for particle count and FPS
+- [ ] Mobile-friendly fallback UI
 
 ## Credits
 
@@ -55,8 +81,8 @@ python -m http.server 8000
 
 ## Status
 
-This is an early-stage experiment by [red1-for-hek](https://github.com/red1-for-hek). Bugs and rough edges are expected — improvements are on the way.
+This is an **experimental learning project** combining computer vision and WebGL — it is a demo, not a production library. Expect rough edges. Bug reports and PRs are welcome.
 
 ## Suggested Topics
 
-`hand-tracking` `mediapipe` `threejs` `webgl` `computer-vision` `particles` `javascript` `gesture-recognition` `webcam` `creative-coding`
+`hand-tracking` · `mediapipe` · `threejs` · `computer-vision` · `gesture-recognition` · `webgl` · `webcam` · `particles` · `javascript` · `creative-coding`
